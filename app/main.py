@@ -69,7 +69,7 @@ def list_todos(
     db: Session = Depends(get_db),
     current_user: models.User = Depends(auth.get_current_user),
 ):
-    return db.query(models.Todo).all()
+    return db.query(models.Todo).filter(models.Todo.owner_id == current_user.id).all()
 
 
 @app.get("/todos/{todo_id}", response_model=schemas.TodoOut)
